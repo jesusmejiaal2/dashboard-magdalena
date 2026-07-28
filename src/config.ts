@@ -10,14 +10,14 @@
  *  2. Archivo → Compartir → Cambia a "Cualquier persona con el enlace" → Lector.
  *  3. Copia el ID de la hoja desde la barra de direcciones:
  *     https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/edit
- *  4. Arma la URL así (gid=0 = primera pestaña; ajústalo si usas otra pestaña):
- *     https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/export?format=csv&gid=0
+ *  4. Arma la URL así (exporta siempre la primera pestaña de la hoja):
+ *     https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/export?format=csv
  *
  * Ver guía completa en CONEXION_GOOGLE_SHEETS.md en la raíz del proyecto.
  */
 
-export const SHEET_CONSOLIDADO_URL = '';
-export const SHEET_PRIORIZADOS_URL = '';
+export const SHEET_CONSOLIDADO_URL = 'https://docs.google.com/spreadsheets/d/1SvXXNTIaAuKGa4UHmisKCMwhez_aRWwYgH6VkClmJZw/export?format=csv';
+export const SHEET_PRIORIZADOS_URL = 'https://docs.google.com/spreadsheets/d/1hV0afV3WA0GDJ03b0mQMSfbnapgs-lysxYxEVxTWl6M/export?format=csv';
 
 // Cada cuántos minutos se revisa si la hoja cambió, mientras el dashboard
 // permanece abierto en el navegador (además, siempre sincroniza al cargar).

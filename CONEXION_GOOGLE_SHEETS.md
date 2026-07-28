@@ -2,6 +2,12 @@
 
 Con esto, cada vez que edites la hoja de cálculo en Drive, el dashboard mostrará los datos nuevos automáticamente (sin que nadie tenga que tocar código ni volver a publicar el sitio).
 
+**Ya está conectado.** `src/config.ts` apunta a tus dos hojas:
+- Consolidado: https://docs.google.com/spreadsheets/d/1SvXXNTIaAuKGa4UHmisKCMwhez_aRWwYgH6VkClmJZw/edit
+- Priorizados: https://docs.google.com/spreadsheets/d/1hV0afV3WA0GDJ03b0mQMSfbnapgs-lysxYxEVxTWl6M/edit
+
+Desde ahora, edita esas hojas y el dashboard se actualiza solo. El resto de esta guía queda como referencia por si en el futuro quieres reemplazar alguna hoja o conectar una nueva.
+
 Ya tienes en el proyecto los dos archivos de partida, listos para subir a Sheets:
 
 - `Banco_Proyectos_v22_CONSOLIDADO.csv` (210 proyectos — alimenta todo el tablero)
@@ -38,18 +44,18 @@ https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/edit#gid=0
 Con ese ID, arma la URL así (reemplaza `ESTE_ES_EL_ID`):
 
 ```
-https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/export?format=csv&gid=0
+https://docs.google.com/spreadsheets/d/ESTE_ES_EL_ID/export?format=csv
 ```
 
-`gid=0` corresponde a la primera pestaña de la hoja. Si tus datos están en otra pestaña, ese número cambia (se ve en la URL cuando haces clic en esa pestaña).
+Esto exporta siempre la primera pestaña de la hoja. Si necesitas apuntar a otra pestaña, agrégale `&gid=NUMERO` (el número se ve en la URL cuando haces clic en esa pestaña dentro de Sheets).
 
 ## Paso 4 — Pega las dos URLs en el proyecto
 
 Abre `src/config.ts` y reemplaza:
 
 ```ts
-export const SHEET_CONSOLIDADO_URL = 'https://docs.google.com/spreadsheets/d/TU_ID_CONSOLIDADO/export?format=csv&gid=0';
-export const SHEET_PRIORIZADOS_URL = 'https://docs.google.com/spreadsheets/d/TU_ID_PRIORIZADOS/export?format=csv&gid=0';
+export const SHEET_CONSOLIDADO_URL = 'https://docs.google.com/spreadsheets/d/TU_ID_CONSOLIDADO/export?format=csv';
+export const SHEET_PRIORIZADOS_URL = 'https://docs.google.com/spreadsheets/d/TU_ID_PRIORIZADOS/export?format=csv';
 ```
 
 Guarda, sube el cambio a GitHub (`git add . && git commit -m "conectar Google Sheets" && git push`) y Netlify republicará el sitio con la conexión activa.
